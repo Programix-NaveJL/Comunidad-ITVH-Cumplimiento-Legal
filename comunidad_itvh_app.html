@@ -10,6 +10,7 @@
 
   <!-- Open Graph (al compartir el enlace en redes). Cuando tengas dominio propio,
        agrega aquí og:image con la URL completa de una imagen. -->
+  <meta property="og:site_name" content="Comunidad ITVH">
   <meta property="og:title" content="Comunidad ITVH | El ITVH en la palma de tu mano">
   <meta property="og:description" content="Más allá de otra red social: la comunidad del ITVH en una sola app.">
   <meta property="og:type" content="website">
@@ -20,6 +21,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Datos estructurados para Google (Nombre del sitio + Aplicación) -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Comunidad ITVH",
+      "url": "https://programix-navejl.github.io/Comunidad-ITVH-Cumplimiento-Legal/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": "Comunidad ITVH",
+      "operatingSystem": "Android, Web",
+      "applicationCategory": "SocialNetworkingApplication",
+      "description": "Red social y plataforma estudiantil del Instituto Tecnológico de Villahermosa (ITVH).",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MXN"
+      }
+    }
+  ]
+  </script>
 
   <!-- Marca la página como "con JS" antes de pintar (evita parpadeos en las animaciones) -->
   <script>document.documentElement.classList.add('js');</script>
@@ -43,7 +69,8 @@
         <img class="hero__icono" src="imagenes/logo_comunidad_itvh.png" alt="Escudo de Comunidad ITVH: un jaguar">
         <img class="hero__marca" src="imagenes/appbar_modo_oscuro.png" alt="Comunidad ITVH">
 
-        <h1 id="titulo-hero">Más allá de otra red social, el ITVH en la palma de tu mano</h1>
+        <h1 id="titulo-hero">Comunidad ITVH: el ITVH en la palma de tu mano</h1>
+        <p class="hero__subtitulo">Más allá de otra red social</p>
 
         <div class="hero__botones">
           <a class="boton boton--oscuro" href="#descargas">Descarga la app</a>
