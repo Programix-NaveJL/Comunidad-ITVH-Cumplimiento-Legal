@@ -28,6 +28,9 @@
     estandares: 'https://programix-navejl.github.io/Comunidad-ITVH-Cumplimiento-Legal/estandares.html'
   };
 
+  /* ─── Archivo de la página principal (si lo renombras otra vez, cámbialo SOLO aquí) ─── */
+  const INICIO = 'comunidad_itvh_app.html';
+
   /* ─── Módulos del menú (el id debe coincidir con data-pagina del <body>) ─── */
   const MENU = [
     { id: 'la-app',        texto: 'La app',                href: 'la-app.html' },
@@ -50,7 +53,7 @@
     return `
       <nav class="nav" aria-label="Principal">
         <div class="nav__caja">
-          <a class="nav__marca" href="index.html" aria-label="Comunidad ITVH, ir al inicio">
+          <a class="nav__marca" href="${INICIO}" aria-label="Comunidad ITVH, ir al inicio">
             <img class="nav__icono" src="imagenes/logo_comunidad_itvh.png" alt="">
             <img class="nav__texto" src="imagenes/appbar_modo_claro.png" alt="Comunidad ITVH">
           </a>
@@ -74,7 +77,7 @@
           <div class="pie__rejilla">
 
             <div class="pie__marca">
-              <a href="index.html" aria-label="Comunidad ITVH, ir al inicio">
+              <a href="${INICIO}" aria-label="Comunidad ITVH, ir al inicio">
                 <img class="pie__logo" src="imagenes/appbar_modo_oscuro.png" alt="Comunidad ITVH">
               </a>
               <p class="pie__lema">Más allá de otra red social, el ITVH en la palma de tu mano.</p>
@@ -94,7 +97,7 @@
             <div>
               <h3 class="pie__titulo">Comunidad ITVH</h3>
               <ul class="pie__lista">
-                <li><a href="index.html#descargas">Descargar la app</a></li>
+                <li><a href="${INICIO}#descargas">Descargar la app</a></li>
                 ${menu}
               </ul>
             </div>
@@ -131,7 +134,7 @@
       <aside class="franja" aria-label="Invitación a descargar la app">
         <div class="franja__interior">
           <p class="franja__texto">Únete a la comunidad</p>
-          <a class="boton boton--oscuro" href="index.html#descargas">Descarga la app</a>
+          <a class="boton boton--oscuro" href="${INICIO}#descargas">Descarga la app</a>
         </div>
       </aside>`;
   }
@@ -156,6 +159,9 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
     });
+
+    // Enlaces internos a la página principal: <a data-inicio>
+    document.querySelectorAll('[data-inicio]').forEach(a => { a.href = INICIO; });
   }
 
 
@@ -321,6 +327,51 @@
   }
 
 
+  /* ─── 4.4 Copiar datos al portapapeles (¿Nos invitas un café?) ───
+     En el HTML: <button data-copiar="texto a copiar" data-aviso="CLABE copiada"> */
+  async function copiarTexto(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch (_) {
+      // Respaldo para navegadores o contextos sin Clipboard API
+      const campo = document.createElement('textarea');
+      campo.value = texto;
+      campo.setAttribute('readonly', '');
+      campo.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(campo);
+      campo.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+      campo.remove();
+      return ok;
+    }
+  }
+
+  function iniciarCopiar() {
+    const botones = document.querySelectorAll('[data-copiar]');
+    if (!botones.length) return;
+    const aviso = document.getElementById('aviso-copiado');
+    let temporizador = null;
+
+    botones.forEach(boton => {
+      boton.addEventListener('click', async () => {
+        const ok = await copiarTexto(boton.dataset.copiar);
+
+        botones.forEach(b => b.classList.remove('copiado'));
+        if (ok) boton.classList.add('copiado');
+        if (aviso) aviso.textContent = ok ? boton.dataset.aviso : 'No se pudo copiar; mantén presionado el texto para copiarlo.';
+
+        clearTimeout(temporizador);
+        temporizador = setTimeout(() => {
+          boton.classList.remove('copiado');
+          if (aviso) aviso.textContent = '';
+        }, 2500);
+      });
+    });
+  }
+
+
   /* ═════════════════════════════════════════════════════════════════
      5. ARRANQUE
      ═════════════════════════════════════════════════════════════════ */
@@ -331,6 +382,7 @@
     iniciarRevelado();
     iniciarContadores();
     iniciarLineaDelTiempo();
+    iniciarCopiar();
   }
 
   if (document.readyState === 'loading') {

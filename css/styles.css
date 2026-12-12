@@ -362,17 +362,29 @@ section[id] { scroll-margin-top: 90px; }
 .cifras__rejilla {
   display: grid;
   gap: 16px;
-  align-items: center;
+  align-items: stretch;                 /* las tarjetas se estiran a la misma altura */
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr 1fr;     /* las dos filas de tarjetas miden igual */
   grid-template-areas:
     "tel tel"
     "a   b"
     "c   d";
 }
-.cifras__telefono { grid-area: tel; justify-self: center; margin-bottom: 12px; }
+
+/* Captura centrada: el contenedor ocupa todo el ancho y centra la imagen */
+.cifras__telefono {
+  grid-area: tel;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 12px;
+}
 .cifras__telefono img {
+  display: block;
   width: auto;
   max-width: min(100%, 340px);
+  margin-inline: auto;
   max-height: 540px;
   filter: drop-shadow(0 22px 34px rgba(15, 74, 51, 0.28));
 }
@@ -384,6 +396,9 @@ section[id] { scroll-margin-top: 90px; }
 
 .cifra {
   position: relative;
+  display: flex;                        /* centra el contenido dentro de la tarjeta estirada */
+  flex-direction: column;
+  justify-content: center;
   padding: 26px 20px 22px;
   background: var(--blanco);
   border: 1px solid var(--borde);
@@ -414,6 +429,7 @@ section[id] { scroll-margin-top: 90px; }
 @media (min-width: 900px) {
   .cifras__rejilla {
     grid-template-columns: 1fr minmax(300px, 380px) 1fr;
+    grid-template-rows: 1fr 1fr;
     grid-template-areas:
       "a tel c"
       "b tel d";
@@ -501,7 +517,7 @@ section[id] { scroll-margin-top: 90px; }
 
 
 /* ═══════════════════════════════════════════════════════════════════
-   9. PÁGINAS EN CONSTRUCCIÓN  (Café)
+   9. PÁGINAS EN CONSTRUCCIÓN  (plantilla: hoy ninguna página la usa)
    ═══════════════════════════════════════════════════════════════════ */
 .pagina-vacia {
   display: grid;
@@ -651,13 +667,27 @@ section[id] { scroll-margin-top: 90px; }
   display: grid;
   place-items: center;
   width: fit-content;
+  max-width: 100%;
   margin: 0 auto 28px;
-  padding: 20px 36px;
-  background: linear-gradient(135deg, var(--verde-900), var(--verde-800));
+  padding: 14px 30px;
+  overflow: hidden;
+  /* Azul marino: hace resaltar el azul de Programix mejor que el verde */
+  background: linear-gradient(135deg, #0a1830 0%, #12305c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: var(--radio-md);
-  box-shadow: var(--sombra-media);
+  box-shadow: 0 14px 40px rgba(10, 24, 48, 0.35);
 }
-.equipo__logo img { height: 72px; width: auto; }
+/* El PNG trae margen transparente arriba y abajo; el margen negativo lo recorta */
+.equipo__logo img {
+  height: 104px;
+  width: auto;
+  max-width: 100%;
+  margin-block: -10px;
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  .equipo__logo img { height: 84px; margin-block: -8px; }
+}
 
 .equipo h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
 .equipo__texto { margin-top: 22px; display: grid; gap: 14px; font-size: 1.1rem; color: var(--tinta-suave); }
@@ -816,6 +846,189 @@ section[id] { scroll-margin-top: 90px; }
   stroke: var(--blanco);
   stroke-width: 4;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   9D. PÁGINA "¿NOS INVITAS UN CAFÉ?"
+   ═══════════════════════════════════════════════════════════════════ */
+.cafe {
+  --cafe: #9c6b3e;                        /* café de la pantalla de donaciones de la app */
+  --verde-ok: #34c759;
+  position: relative;
+  overflow: hidden;
+  padding: 130px 0 clamp(40px, 6vw, 80px);
+}
+/* Dos resplandores suaves de fondo (dorado arriba, verde abajo) */
+.cafe::before,
+.cafe::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cafe::before { top: -140px; right: -140px; background: radial-gradient(circle, rgba(224, 168, 33, 0.28), transparent 70%); }
+.cafe::after  { bottom: -160px; left: -140px; background: radial-gradient(circle, rgba(31, 146, 84, 0.20), transparent 70%); }
+
+.cafe__contenido {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* ─── Encabezado: escudo con taza ─── */
+.cafe__cabecera { text-align: center; margin-bottom: 28px; }
+.cafe__cabecera h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); }
+
+.cafe__logo {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 22px;
+  padding: 12px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  box-shadow: var(--sombra-media);
+}
+.cafe__logo img { width: 100%; height: 100%; object-fit: contain; }
+.cafe__taza {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--blanco);
+  background: var(--cafe);
+  border: 3px solid var(--crema);
+  border-radius: 50%;
+}
+.cafe__taza svg { width: 18px; height: 18px; }
+
+/* ─── Tarjetas ─── */
+.info-tarjeta {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  color: var(--tinta-suave);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-suave);
+}
+.info-tarjeta--fila  { display: flex; align-items: flex-start; gap: 14px; }
+.info-tarjeta--fila h3 { font-family: var(--fuente-texto); font-size: 1.02rem; font-weight: 700; color: var(--tinta); }
+.info-tarjeta--fila p  { margin-top: 6px; font-size: 0.95rem; }
+.info-tarjeta--lista { padding: 0; gap: 0; overflow: hidden; }
+
+/* ─── Insignias de color (cuadro redondeado con icono) ─── */
+.insignia {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--blanco);
+  border-radius: 10px;
+}
+.insignia svg { width: 19px; height: 19px; }
+.insignia--verde { background: var(--verde-ok); }
+.insignia--cafe  { background: var(--cafe); }
+.insignia--azul  { background: #1a73e8; }
+.insignia--oro   { background: var(--oro-600); }
+
+/* ─── Lista "¿En qué se usa tu apoyo?" ─── */
+.cafe__subtitulo { margin: -4px 4px 14px; font-size: 0.95rem; color: var(--tinta-suave); }
+
+.uso {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--borde);
+}
+.uso:last-child { border-bottom: 0; }
+.uso h3 { font-family: var(--fuente-texto); font-size: 1rem; font-weight: 700; color: var(--tinta); }
+.uso p  { margin-top: 3px; font-size: 0.92rem; color: var(--tinta-suave); }
+
+/* ─── Aviso verde "sin comisiones" ─── */
+.aviso-verde {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--tinta);
+  background: rgba(52, 199, 89, 0.12);
+  border: 1px solid rgba(52, 199, 89, 0.32);
+  border-radius: 16px;
+}
+
+/* ─── Secciones con título ─── */
+.cafe__seccion { margin-top: 30px; }
+.cafe__seccion h2 {
+  margin-bottom: 12px;
+  padding-inline: 4px;
+  font-family: var(--fuente-texto);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Filas copiables (CLABE, Titular) ─── */
+.copiable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  font: inherit;
+  text-align: left;
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.copiable:hover { background: rgba(224, 168, 33, 0.10); }
+.copiable--destacado { padding-block: 20px; }
+
+.copiable__texto   { display: grid; gap: 3px; min-width: 0; }
+.copiable__etiqueta { font-size: 0.8rem; color: var(--tinta-suave); }
+.copiable__valor   { font-size: 1.02rem; font-weight: 700; overflow-wrap: anywhere; }
+.copiable--destacado .copiable__valor {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: clamp(1.02rem, 4.6vw, 1.4rem);
+  letter-spacing: 0.04em;
+}
+
+.copiable__icono { display: grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px; color: var(--cafe); }
+.copiable__icono svg { width: 20px; height: 20px; }
+.copiable__icono .i-ok { display: none; color: var(--verde-ok); }
+.copiable.copiado .i-copiar { display: none; }
+.copiable.copiado .i-ok     { display: block; }
+
+.dato-fijo { display: grid; gap: 3px; padding: 16px 20px; }
+
+.cafe__aviso-copiado {
+  min-height: 1.4em;
+  margin-top: 10px;
+  padding-inline: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--verde-700);
+}
+
+.cafe__accion { margin-top: 34px; text-align: center; }
 
 
 /* ═══════════════════════════════════════════════════════════════════

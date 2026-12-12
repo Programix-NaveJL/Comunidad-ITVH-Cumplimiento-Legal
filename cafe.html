@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Nos invitas un café? — Comunidad ITVH</title>
+
+  <title>¿Nos invitas un café? | Comunidad ITVH</title>
+  <meta name="description" content="Apoya a Comunidad ITVH con una transferencia directa, sin comisiones. Todo se usa para el mantenimiento de servidores y para seguir mejorando la app.">
   <meta name="theme-color" content="#0b3324">
-  <link rel="icon" href="imagenes/favicon.png" type="image/png">
+
+  <meta property="og:title" content="¿Nos invitas un café? | Comunidad ITVH">
+  <meta property="og:description" content="Un cafecito nos ayuda a seguir mejorando la app.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="imagenes/logo_comunidad_itvh.png" type="image/png">
+
+  <!-- Tipografías: Fraunces (títulos) + Inter (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <script>document.documentElement.classList.add('js');</script>
+
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -19,11 +30,156 @@
   <!-- ═══ BARRA SUPERIOR (la dibuja js/main.js) ═══ -->
   <div id="cabecera"></div>
 
-  <main class="pagina-vacia">
-    <div>
-      <span class="etiqueta">Próximamente</span>
-      <h1>¿Nos invitas un café?</h1>
-      <p>Estamos preparando esta sección.</p>
+  <main class="cafe">
+    <div class="contenedor">
+      <div class="cafe__contenido">
+
+        <!-- ═══════════════════════════════════════════════════════
+             1. ENCABEZADO + INTRODUCCIÓN
+             ═══════════════════════════════════════════════════════ -->
+        <header class="cafe__cabecera">
+          <div class="cafe__logo">
+            <img src="imagenes/logo_comunidad_itvh.png" alt="Escudo de Comunidad ITVH">
+            <span class="cafe__taza" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg>
+            </span>
+          </div>
+          <h1>¿Nos invitas un café?</h1>
+        </header>
+
+        <section class="info-tarjeta" aria-label="Por qué pedimos apoyo">
+          <p>Esta app la hacemos un grupo de estudiantes del ITVH, entre clases, tareas y desveladas. Si te ha servido, un cafecito nos ayuda a seguir mejorándola.</p>
+          <p>Cualquier cantidad se agradece con el alma: hasta $10 pesos hacen la diferencia.</p>
+        </section>
+
+        <!-- Aviso verde: sin comisiones -->
+        <div class="aviso-verde">
+          <span class="insignia insignia--verde" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <p>Transferencia directa, sin comisiones. Todo tu apoyo llega completo.</p>
+        </div>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             2. ¿EN QUÉ SE USA TU APOYO?
+             ═══════════════════════════════════════════════════════ -->
+        <section class="cafe__seccion" aria-labelledby="t-usos">
+          <h2 id="t-usos">¿En qué se usa tu apoyo?</h2>
+          <p class="cafe__subtitulo">Todo lo que recibimos va directo a mantener Comunidad ITVH funcionando. La app es gratuita y tu apoyo es voluntario.</p>
+
+          <ul class="info-tarjeta info-tarjeta--lista">
+
+            <li class="uso">
+              <span class="insignia insignia--verde" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </span>
+              <div>
+                <h3>Mantenimiento de servidores</h3>
+                <p>Mantener en línea la base de datos y los servicios que hacen funcionar la app: cuentas, publicaciones, chats y notificaciones.</p>
+              </div>
+            </li>
+
+            <li class="uso">
+              <span class="insignia insignia--azul" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              <div>
+                <h3>Almacenamiento de fotos y videos</h3>
+                <p>Guardar y entregar rápido las imágenes, historias, reels y archivos que compartes con tu comunidad.</p>
+              </div>
+            </li>
+
+            <li class="uso">
+              <span class="insignia insignia--oro" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              </span>
+              <div>
+                <h3>Mejoras y nuevas funciones</h3>
+                <p>Corregir errores y desarrollar lo que sigue, como tu credencial Jaguar en Google y Apple Wallet.</p>
+              </div>
+            </li>
+
+            <li class="uso">
+              <span class="insignia insignia--cafe" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              </span>
+              <div>
+                <h3>Publicación en las tiendas de apps</h3>
+                <p>Cubrir lo necesario para que la app siga disponible en Google Play y, algún día, también llegue a la App Store.</p>
+              </div>
+            </li>
+
+          </ul>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             3. DATOS PARA TRANSFERIR (toca una fila para copiarla)
+             ═══════════════════════════════════════════════════════ -->
+        <section class="cafe__seccion" aria-labelledby="t-datos">
+          <h2 id="t-datos">Datos para transferir</h2>
+
+          <div class="info-tarjeta info-tarjeta--lista">
+
+            <button class="copiable copiable--destacado" type="button"
+                    data-copiar="012180015498920970" data-aviso="CLABE copiada">
+              <span class="copiable__texto">
+                <span class="copiable__etiqueta">CLABE interbancaria</span>
+                <span class="copiable__valor">0121 8001 5498 9209 70</span>
+              </span>
+              <span class="copiable__icono" aria-hidden="true">
+                <svg class="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+            </button>
+
+            <button class="copiable" type="button"
+                    data-copiar="Programix NaveJL" data-aviso="Titular copiado">
+              <span class="copiable__texto">
+                <span class="copiable__etiqueta">Titular</span>
+                <span class="copiable__valor">Programix NaveJL</span>
+              </span>
+              <span class="copiable__icono" aria-hidden="true">
+                <svg class="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+            </button>
+
+            <div class="dato-fijo">
+              <span class="copiable__etiqueta">Banco</span>
+              <span class="copiable__valor">BBVA</span>
+            </div>
+
+          </div>
+
+          <!-- Mensaje para lectores de pantalla y confirmación visual al copiar -->
+          <p class="cafe__aviso-copiado" id="aviso-copiado" role="status" aria-live="polite"></p>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             4. MUY IMPORTANTE
+             ═══════════════════════════════════════════════════════ -->
+        <section class="cafe__seccion" aria-labelledby="t-importante">
+          <h2 id="t-importante">Muy importante</h2>
+
+          <div class="info-tarjeta info-tarjeta--fila">
+            <span class="insignia insignia--cafe" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <div>
+              <h3>Pon tu usuario en el concepto</h3>
+              <p>Así podemos identificar tu donación y darte tu insignia dentro de la app. Sin esto no hay forma de saber quién donó.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="cafe__accion">
+          <a class="boton boton--oscuro" data-inicio>Volver al inicio</a>
+        </div>
+
+      </div>
     </div>
   </main>
 
