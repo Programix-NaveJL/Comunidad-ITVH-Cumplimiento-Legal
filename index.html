@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Comunidad ITVH — El ITVH en la palma de tu mano</title>
+  <meta name="description" content="Más allá de otra red social: Comunidad ITVH reúne a estudiantes del Instituto Tecnológico de Villahermosa en una sola app. Descárgala gratis.">
+  <meta name="theme-color" content="#0b3324">
+
+  <!-- Open Graph (al compartir el enlace en redes). Cuando tengas dominio propio,
+       agrega aquí og:image con la URL completa de una imagen. -->
+  <meta property="og:title" content="Comunidad ITVH - El ITVH en la palma de tu mano">
+  <meta property="og:description" content="Más allá de otra red social: la comunidad del ITVH en una sola app.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="imagenes/favicon.png" type="image/png">
+
+  <!-- Tipografías: Fraunces (títulos) + Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Marca la página como "con JS" antes de pintar (evita parpadeos en las animaciones) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body data-pagina="inicio">
+
+  <!-- ═══ BARRA SUPERIOR (la dibuja js/main.js) ═══ -->
+  <div id="cabecera"></div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         1. HERO — presentación
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="hero__contenido">
+        <img class="hero__icono" src="imagenes/logo_comunidad_itvh.png" alt="Escudo de Comunidad ITVH: un jaguar">
+        <img class="hero__marca" src="imagenes/appbar_modo_oscuro.png" alt="Comunidad ITVH">
+
+        <h1 id="titulo-hero">Más allá de otra red social, el ITVH en la palma de tu mano</h1>
+
+        <div class="hero__botones">
+          <a class="boton boton--oscuro" href="#descargas">Descarga la app</a>
+          <a class="boton boton--oro" href="cafe.html">Ayúdanos a seguir creciendo</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         2. NUESTRAS CIFRAS
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="seccion cifras" id="cifras" aria-labelledby="titulo-cifras">
+      <div class="contenedor">
+
+        <header class="seccion__cabecera revelar">
+          <span class="etiqueta">Comunidad en crecimiento</span>
+          <h2 id="titulo-cifras">Nuestras cifras</h2>
+          <p>Lo que hemos construido juntos hasta hoy.</p>
+        </header>
+
+        <div class="cifras__rejilla">
+
+          <figure class="cifras__telefono revelar" style="margin:0">
+            <img src="imagenes/la_app_1.png" alt="Capturas de la app Comunidad ITVH en tres teléfonos" loading="lazy">
+          </figure>
+
+          <!-- Para actualizar un número, cambia data-objetivo Y el texto de dentro -->
+          <article class="cifra cifra--a revelar">
+            <p class="cifra__numero" data-objetivo="358">358</p>
+            <p class="cifra__texto">Usuarios activos</p>
+          </article>
+
+          <article class="cifra cifra--b revelar">
+            <p class="cifra__numero" data-objetivo="48">48</p>
+            <p class="cifra__texto">Usuarios con insignias</p>
+          </article>
+
+          <article class="cifra cifra--c revelar">
+            <p class="cifra__numero" data-objetivo="19">19</p>
+            <p class="cifra__texto">Emprendedores verificados</p>
+          </article>
+
+          <article class="cifra cifra--d revelar">
+            <p class="cifra__numero" data-objetivo="250" data-prefijo="+">+250</p>
+            <p class="cifra__texto">Publicaciones en la app</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         3. CALIFICACIONES Y OPINIONES
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="seccion opiniones" id="opiniones" aria-labelledby="titulo-opiniones">
+      <div class="contenedor">
+
+        <header class="seccion__cabecera revelar">
+          <span class="etiqueta">Opiniones reales</span>
+          <h2 id="titulo-opiniones">Calificaciones y opiniones</h2>
+          <p>Lo que dicen quienes ya la usan.</p>
+        </header>
+
+        <div class="opiniones__rejilla">
+
+          <article class="opinion revelar">
+            <div class="opinion__autor">
+              <img class="opinion__foto" src="imagenes/opiniones_eduardo.png" alt="" loading="lazy">
+              <span class="opinion__nombre">Eduardo Garcia</span>
+            </div>
+            <div class="opinion__meta">
+              <span class="opinion__estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <time datetime="2026-09-29">29 de septiembre de 2026</time>
+            </div>
+            <p class="opinion__texto">muy buena, práctica e intuitiva, recomendadicima 💗</p>
+            <p class="opinion__util">Esta opinión le resultó útil a 1 persona</p>
+          </article>
+
+          <article class="opinion revelar">
+            <div class="opinion__autor">
+              <img class="opinion__foto" src="imagenes/opiniones_berizbeck.png" alt="" loading="lazy">
+              <span class="opinion__nombre">Alexander Rosales (Berizbeck)</span>
+            </div>
+            <div class="opinion__meta">
+              <span class="opinion__estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <time datetime="2026-09-06">6 de septiembre de 2026</time>
+            </div>
+            <p class="opinion__texto">Buena app</p>
+            <p class="opinion__util">Esta opinión le resultó útil a 1 persona</p>
+          </article>
+
+        </div>
+
+        <p class="opiniones__nota">Reseñas publicadas en Google Play.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         4. DESCARGAS
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="seccion" id="descargas" aria-labelledby="titulo-descargas">
+      <div class="contenedor">
+        <div class="descargas__caja revelar">
+
+          <header class="seccion__cabecera">
+            <span class="etiqueta">Gratis</span>
+            <h2 id="titulo-descargas">Descarga Comunidad ITVH</h2>
+            <p>Elige tu dispositivo y empieza a ser parte de la comunidad.</p>
+          </header>
+
+          <div class="descargas__rejilla">
+
+            <!-- Android -->
+            <article class="plataforma">
+              <h3>Android</h3>
+              <p>Ya está disponible en Google Play. Descárgala y entra con tu cuenta.</p>
+              <a class="tienda" data-enlace="googlePlay">
+                <img src="imagenes/logo_google_play.png" alt="">
+                <span class="tienda__texto"><small>Consíguela en</small><strong>Google Play</strong></span>
+              </a>
+            </article>
+
+            <!-- iPhone -->
+            <article class="plataforma">
+              <h3>iPhone (iOS)</h3>
+              <p>Por ahora puedes usarla desde la versión web, directo en tu navegador.</p>
+              <a class="tienda" data-enlace="webIos">
+                <img src="imagenes/logo_apple.png" alt="">
+                <span class="tienda__texto"><small>Disponible en la</small><strong>Versión web</strong></span>
+              </a>
+            </article>
+
+          </div>
+
+          <div class="descargas__nota">
+            <p><strong>¿Por qué no está en la App Store?</strong>
+              Somos un proyecto independiente y, por ahora, no contamos con el equipo que Apple exige
+              (una Mac y un iPhone) ni con la cuenta de desarrollador de pago anual para publicar ahí.
+              Mientras tanto, la versión web funciona en tu iPhone y puedes guardarla en tu pantalla de
+              inicio desde Safari (Compartir → Añadir a pantalla de inicio). Si algún día se puede, ahí estaremos.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ PIE DE PÁGINA + FRANJA FIJA (los dibuja js/main.js) ═══ -->
+  <div id="pie"></div>
+
+</body>
+</html>

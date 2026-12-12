@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>La app — Comunidad ITVH</title>
+  <meta name="description" content="Conoce Comunidad ITVH: publicaciones, historias, chats, mapa del campus, maestros, objetos perdidos y más, todo en una sola app para la comunidad del ITVH.">
+  <meta name="theme-color" content="#0b3324">
+
+  <meta property="og:title" content="La app | Comunidad ITVH">
+  <meta property="og:description" content="La app que une a toda una comunidad tecnológica.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="imagenes/favicon.png" type="image/png">
+
+  <!-- Tipografías: Fraunces (títulos) + Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body data-pagina="la-app">
+
+  <!-- ═══ BARRA SUPERIOR (la dibuja js/main.js) ═══ -->
+  <div id="cabecera"></div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         1. HERO — texto + descarga a la izquierda, captura a la derecha
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="laapp-hero" aria-labelledby="titulo-laapp">
+      <div class="contenedor">
+        <div class="laapp-hero__rejilla">
+
+          <div class="laapp-hero__texto">
+            <h1 id="titulo-laapp">La app que une a toda una comunidad tecnológica</h1>
+            <p>Todo lo que necesitas de tu vida en el ITVH, en un solo lugar.</p>
+
+            <div class="laapp-hero__tiendas">
+              <a class="tienda" data-enlace="googlePlay">
+                <img src="imagenes/logo_google_play.png" alt="">
+                <span class="tienda__texto"><small>Consíguela en</small><strong>Google Play</strong></span>
+              </a>
+              <a class="tienda" data-enlace="webIos">
+                <img src="imagenes/logo_apple.png" alt="">
+                <span class="tienda__texto"><small>iPhone</small><strong>Versión web</strong></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="laapp-hero__imagen">
+            <img src="imagenes/la_app_2.png" alt="Pantallas de inicio y perfil de la app Comunidad ITVH">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         2. FUNCIONES — la captura se alterna de lado en cada bloque
+            (los textos de párrafo son borrador: edítalos a tu gusto)
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- ─── 2.1 Publicaciones e historias ─── -->
+    <section class="funcion" aria-labelledby="f-campus">
+      <div class="contenedor">
+        <div class="funcion__rejilla">
+          <div class="funcion__imagen revelar">
+            <img src="imagenes/la_app_3.png" alt="Perfil y publicaciones en Comunidad ITVH" loading="lazy">
+          </div>
+          <div class="funcion__texto revelar">
+            <span class="etiqueta">Red social</span>
+            <h2 id="f-campus">Comparte tu vida en el campus</h2>
+            <p>Publica fotos y videos, sube historias con música y sigue a tus compañeros para no perderte nada de lo que pasa en el ITVH.</p>
+            <ul class="chips">
+              <li>Publicaciones</li>
+              <li>Historias con música</li>
+              <li>Reacciones y comentarios</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 2.2 Chats ─── -->
+    <section class="funcion funcion--blanca funcion--invertida" aria-labelledby="f-chat">
+      <div class="contenedor">
+        <div class="funcion__rejilla">
+          <div class="funcion__imagen revelar">
+            <img src="imagenes/la_app_4.png" alt="Chats de Comunidad ITVH" loading="lazy">
+          </div>
+          <div class="funcion__texto revelar">
+            <span class="etiqueta">JaguarChat</span>
+            <h2 id="f-chat">Chatea y mantente en comunidad</h2>
+            <p>Conversa en privado con tus compañeros y únete a salas de comunidad, con mensajes en tiempo real.</p>
+            <ul class="chips">
+              <li>Chats privados</li>
+              <li>Salas de comunidad</li>
+              <li>Tiempo real</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 2.3 Adjuntos ─── -->
+    <section class="funcion" aria-labelledby="f-adjuntos">
+      <div class="contenedor">
+        <div class="funcion__rejilla">
+          <div class="funcion__imagen revelar">
+            <img src="imagenes/la_app_5.png" alt="Opciones para enviar archivos y ubicación en el chat" loading="lazy">
+          </div>
+          <div class="funcion__texto revelar">
+            <span class="etiqueta">Sin límites</span>
+            <h2 id="f-adjuntos">Envía reels, videos, archivos y ubicación</h2>
+            <p>Comparte en tus chats lo que quieras: reels, videos, documentos y hasta dónde estás en el campus.</p>
+            <ul class="chips">
+              <li>Reels</li>
+              <li>Videos</li>
+              <li>Archivos</li>
+              <li>Ubicación</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 2.4 Servicios académicos ─── -->
+    <section class="funcion funcion--blanca funcion--invertida" aria-labelledby="f-academico">
+      <div class="contenedor">
+        <div class="funcion__rejilla">
+          <div class="funcion__imagen revelar">
+            <img src="imagenes/la_app_6.png" alt="Directorio de maestros y retículas en la app" loading="lazy">
+          </div>
+          <div class="funcion__texto revelar">
+            <span class="etiqueta">Punto Jaguar</span>
+            <h2 id="f-academico">Maestros, objetos perdidos, retículas y temarios</h2>
+            <p>Lo que necesitas para tu vida académica, a un toque: consulta a tus maestros, reporta o encuentra objetos perdidos y revisa las retículas y temarios de tu carrera.</p>
+            <ul class="chips">
+              <li>Maestros</li>
+              <li>Objetos perdidos</li>
+              <li>Retículas</li>
+              <li>Temarios</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 2.5 Mapa del campus ─── -->
+    <section class="funcion" aria-labelledby="f-mapa">
+      <div class="contenedor">
+        <div class="funcion__rejilla">
+          <div class="funcion__imagen revelar">
+            <img src="imagenes/la_app_7.png" alt="Mapa del campus con aulas y edificios" loading="lazy">
+          </div>
+          <div class="funcion__texto revelar">
+            <span class="etiqueta">Mapa del campus</span>
+            <h2 id="f-mapa">Encuentra aulas, edificios y accesos</h2>
+            <p>Llega a tu salón sin dar vueltas: un mapa interactivo del campus con aulas, edificios y accesos.</p>
+            <ul class="chips">
+              <li>Aulas</li>
+              <li>Edificios</li>
+              <li>Accesos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         3. PRÓXIMAMENTE
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="proximamente" aria-labelledby="t-wallet">
+      <div class="contenedor">
+
+        <div class="separador revelar">
+          <span class="etiqueta">Próximamente</span>
+        </div>
+
+        <div class="proximamente__tarjeta revelar">
+          <div>
+            <h2 id="t-wallet">Muy pronto: tu credencial Jaguar en Google y Apple Wallet</h2>
+            <p>Estamos trabajando en ello. Síguenos en <a data-enlace="instagram">Instagram</a> para enterarte primero.</p>
+          </div>
+          <div class="proximamente__imagen">
+            <img src="imagenes/wallet.jpg" alt="Credencial Jaguar en la cartera digital del teléfono" loading="lazy">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ PIE DE PÁGINA + FRANJA FIJA (los dibuja js/main.js) ═══ -->
+  <div id="pie"></div>
+
+</body>
+</html>

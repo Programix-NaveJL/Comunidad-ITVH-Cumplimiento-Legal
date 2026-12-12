@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Quiénes somos — Comunidad ITVH</title>
+  <meta name="description" content="Somos Programix NaveJL, un equipo de estudiantes del ITVH que creó Comunidad ITVH. Conoce nuestra historia y evolución.">
+  <meta name="theme-color" content="#0b3324">
+
+  <meta property="og:title" content="Quiénes somos | Comunidad ITVH">
+  <meta property="og:description" content="Hecho por estudiantes del ITVH, para el ITVH.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="imagenes/favicon.png" type="image/png">
+
+  <!-- Tipografías: Fraunces (títulos) + Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body data-pagina="quienes-somos">
+
+  <!-- ═══ BARRA SUPERIOR (la dibuja js/main.js) ═══ -->
+  <div id="cabecera"></div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         1. EL EQUIPO — logo, definición y botón a la página de Programix
+            (el organigrama vive en la página de Programix NaveJL)
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="equipo" aria-labelledby="titulo-equipo">
+      <div class="contenedor">
+        <div class="equipo__contenido">
+
+          <div class="equipo__logo">
+            <img src="imagenes/logo_programix_navejl.png" alt="Programix NaveJL">
+          </div>
+
+          <span class="etiqueta">El equipo</span>
+          <h1 id="titulo-equipo">Hecho por estudiantes del ITVH, para el ITVH</h1>
+
+          <div class="equipo__texto">
+            <p>Somos <strong>Programix NaveJL</strong>, un equipo de estudiantes del Instituto Tecnológico de Villahermosa apasionados por crear tecnología útil para nuestra propia comunidad.</p>
+            <p>Comunidad ITVH nació de una idea sencilla: el campus merecía una plataforma propia, social y académica, hecha desde adentro y pensada para quienes lo vivimos todos los días.</p>
+          </div>
+
+          <div class="equipo__accion">
+            <a class="boton boton--oscuro" data-enlace="programix">Conoce al equipo</a>
+            <p class="equipo__nota">En nuestra página encontrarás el organigrama completo.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         2. HISTORIA Y EVOLUCIÓN — línea del tiempo
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="seccion historia" aria-labelledby="titulo-historia">
+      <div class="contenedor">
+
+        <header class="seccion__cabecera revelar">
+          <span class="etiqueta">Nuestra trayectoria</span>
+          <h2 id="titulo-historia">Historia y evolución</h2>
+          <p>Así pasamos de una idea a una app en manos de la comunidad.</p>
+        </header>
+
+        <ol class="linea">
+
+          <li class="hito revelar">
+            <div class="hito__tarjeta">
+              <time class="hito__fecha" datetime="2026-01">Enero</time>
+              <span class="hito__anio">2026</span>
+              <p class="hito__texto">Surge la inquietud de crear una plataforma social y académica dentro del Tec.</p>
+            </div>
+          </li>
+
+          <li class="hito revelar">
+            <div class="hito__tarjeta">
+              <time class="hito__fecha" datetime="2026-05">Mayo</time>
+              <span class="hito__anio">2026</span>
+              <p class="hito__texto">Se empieza a analizar la arquitectura de la app y a escribir las primeras líneas de código.</p>
+            </div>
+          </li>
+
+          <li class="hito revelar">
+            <div class="hito__tarjeta">
+              <time class="hito__fecha" datetime="2026-06">Junio</time>
+              <span class="hito__anio">2026</span>
+              <p class="hito__texto">Se pide apoyo a la comunidad para las primeras pruebas de testeo.</p>
+            </div>
+          </li>
+
+          <li class="hito revelar">
+            <div class="hito__tarjeta">
+              <time class="hito__fecha" datetime="2026-09">Septiembre</time>
+              <span class="hito__anio">2026</span>
+              <p class="hito__texto">Se lanza la primera versión de Comunidad ITVH en Google Play.</p>
+            </div>
+          </li>
+
+          <li class="hito revelar">
+            <div class="hito__tarjeta">
+              <time class="hito__fecha" datetime="2026-10">Octubre</time>
+              <span class="hito__anio">2026</span>
+              <p class="hito__texto">Despliegue de Comunidad ITVH en la web para iOS.</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ PIE DE PÁGINA + FRANJA FIJA (los dibuja js/main.js) ═══ -->
+  <div id="pie"></div>
+
+</body>
+</html>
