@@ -77,20 +77,22 @@
           <div class="pie__rejilla">
 
             <div class="pie__marca">
-              <a href="${INICIO}" aria-label="Comunidad ITVH, ir al inicio">
-                <img class="pie__logo" src="imagenes/appbar_modo_oscuro.png" alt="Comunidad ITVH">
-              </a>
+              <div class="pie__cabecera">
+                <a href="${INICIO}" aria-label="Comunidad ITVH, ir al inicio">
+                  <img class="pie__logo" src="imagenes/appbar_modo_oscuro.png" alt="Comunidad ITVH">
+                </a>
+                <span class="pie__separador" aria-hidden="true"></span>
+                <a class="pie__instagram" data-enlace="instagram" aria-label="Instagram de Comunidad ITVH">
+                  <img src="imagenes/instagram.png" alt="Instagram">
+                </a>
+              </div>
               <p class="pie__lema">Más allá de otra red social, el ITVH en la palma de tu mano.</p>
 
               <a class="pie__programix" data-enlace="programix" aria-label="Programix NaveJL, página oficial">
-                <span>Un proyecto de</span>
+                <span class="pie__proyecto">Un proyecto de</span>
                 <span class="pie__pastilla">
                   <img src="imagenes/logo_programix_navejl.png" alt="Programix NaveJL">
                 </span>
-              </a>
-
-              <a class="pie__instagram" data-enlace="instagram" aria-label="Instagram de Comunidad ITVH">
-                <img src="imagenes/instagram.png" alt="Instagram">
               </a>
             </div>
 

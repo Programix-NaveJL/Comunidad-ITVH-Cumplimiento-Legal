@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estándares de Seguridad Infantil — Comunidad ITVH</title>
+<title>Estándares de Seguridad Infantil | Comunidad ITVH</title>
 <link rel="icon" type="image/png" href="imagenes/logo_comunidad_itvh.png">
 <link rel="apple-touch-icon" href="imagenes/logo_comunidad_itvh.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,6 +270,7 @@
   }
 </style>
 <link rel="stylesheet" href="liquid-glass.css">
+<link rel="stylesheet" href="pie-legal.css">
 </head>
 <body>
 
@@ -357,6 +358,17 @@
           <span class="module-count">3 secciones</span>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
+        <div class="resumen">
+          <div class="resumen-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="resumen-texto">
+            <div class="resumen-etiqueta">En corto</div>
+            <p>Tolerancia cero ante cualquier forma de explotación o abuso sexual infantil, en cualquier parte de la app y en cualquier formato.</p>
+          </div>
+          <button class="resumen-mas" onclick="toggleModule(0)" aria-label="Mostrar u ocultar el texto completo de este módulo">
+            <span class="t-abrir">Leer texto completo</span><span class="t-cerrar">Ocultar texto</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
         <div class="module-body">
           <div class="section-item">
             <button class="section-header" onclick="toggleSection(this)">
@@ -402,6 +414,17 @@
           <span class="module-count">3 secciones</span>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
+        <div class="resumen">
+          <div class="resumen-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></div>
+          <div class="resumen-texto">
+            <div class="resumen-etiqueta">En corto</div>
+            <p>Está prohibido publicar, pedir o facilitar material que sexualice a menores, o intentar contactarlos para abusar de ellos. Hay moderación, reporte y bloqueo, y el correo institucional filtra quién entra.</p>
+          </div>
+          <button class="resumen-mas" onclick="toggleModule(1)" aria-label="Mostrar u ocultar el texto completo de este módulo">
+            <span class="t-abrir">Leer texto completo</span><span class="t-cerrar">Ocultar texto</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
         <div class="module-body">
           <div class="section-item">
             <button class="section-header" onclick="toggleSection(this)">
@@ -452,6 +475,17 @@
           <span class="module-count">3 secciones</span>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
+        <div class="resumen">
+          <div class="resumen-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
+          <div class="resumen-texto">
+            <div class="resumen-etiqueta">En corto</div>
+            <p>Cualquiera puede reportar por correo con el asunto «Reporte de seguridad infantil». Se revisa con prioridad, se elimina el contenido, se suspende o expulsa la cuenta y, si hace falta, se avisa a las autoridades.</p>
+          </div>
+          <button class="resumen-mas" onclick="toggleModule(2)" aria-label="Mostrar u ocultar el texto completo de este módulo">
+            <span class="t-abrir">Leer texto completo</span><span class="t-cerrar">Ocultar texto</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
         <div class="module-body">
           <div class="section-item">
             <button class="section-header" onclick="toggleSection(this)">
@@ -524,6 +558,17 @@
           <span class="module-count">2 secciones</span>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
+        <div class="resumen">
+          <div class="resumen-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+          <div class="resumen-texto">
+            <div class="resumen-etiqueta">En corto</div>
+            <p>Hay una persona designada para atender dudas sobre esta política, y el documento siempre estará público en esta misma dirección.</p>
+          </div>
+          <button class="resumen-mas" onclick="toggleModule(3)" aria-label="Mostrar u ocultar el texto completo de este módulo">
+            <span class="t-abrir">Leer texto completo</span><span class="t-cerrar">Ocultar texto</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
         <div class="module-body">
           <div class="section-item">
             <button class="section-header" onclick="toggleSection(this)">
@@ -596,6 +641,9 @@
   </main>
 </div>
 
+<!-- PIE DE PÁGINA COMPARTIDO (lo dibuja pie-legal.js) -->
+<div id="pie-sitio"></div>
+
 <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Ir al inicio">
   <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
@@ -635,5 +683,6 @@
 
   modules[0].classList.add('open');
 </script>
+<script src="pie-legal.js" defer></script>
 </body>
 </html>

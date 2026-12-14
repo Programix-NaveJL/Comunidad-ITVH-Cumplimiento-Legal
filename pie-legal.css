@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════════════════════════════
+   COMUNIDAD ITVH — Pie de página compartido (para las páginas legales)
+   Programix NaveJL
+   ───────────────────────────────────────────────────────────────────
+   Es el MISMO pie de la página web, pero en un archivo aparte para que
+   las páginas legales (términos, política y estándares) lo carguen sin
+   traer el resto del CSS del sitio, que chocaría con su diseño.
+
+   Se usa junto con pie-legal.js. No depende de liquid-glass.css.
+   ═══════════════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   0. VARIABLES Y BASE  (solo dentro del pie, no afectan al resto)
+   ═══════════════════════════════════════════════════════════════════ */
+.pie {
+  --verde-900: #0b3324;
+  --verde-800: #0f4a33;
+  --verde-500: #1f9254;
+  --oro-500:   #e0a821;
+  --oro-300:   #f6d36b;
+  --blanco:    #ffffff;
+  --tinta:     #16251e;
+  --tinta-suave: #516459;
+  --borde:     rgba(22, 37, 30, 0.10);
+  --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ancho-max: 1120px;
+  --gutter: clamp(16px, 4vw, 32px);
+
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+.pie, .pie *, .pie *::before, .pie *::after { box-sizing: border-box; }
+/* :where() no suma especificidad: así estos reinicios NO pisan los márgenes
+   propios del pie (.pie__lema, .pie__base, etc.) */
+.pie :where(ul)  { margin: 0; padding: 0; list-style: none; }
+.pie :where(p)   { margin: 0; }
+.pie :where(img) { max-width: 100%; display: block; }
+.pie :where(h3)  { margin-top: 0; }
+
+/* ─── Contenedor ─── */
+.pie__contenedor {
+  width: min(100% - 2 * var(--gutter), var(--ancho-max));
+  margin-inline: auto;
+}
+
+/* ─── Botones de tienda (Google Play / versión web) ─── */
+.pie__tienda {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  color: var(--tinta);
+  text-decoration: none;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pie__tienda:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14); }
+.pie__tienda img   { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+.pie__tienda__texto { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.pie__tienda__texto small  { font-size: 0.72rem; color: var(--tinta-suave); }
+.pie__tienda__texto strong { font-size: 1.05rem; }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   10. PIE DE PÁGINA
+   ═══════════════════════════════════════════════════════════════════ */
+.pie {
+  margin-top: clamp(40px, 6vw, 80px);
+  padding: clamp(48px, 7vw, 80px) 0 28px;
+  color: rgba(255, 255, 255, 0.86);
+  background: linear-gradient(135deg, var(--verde-900) 0%, var(--verde-800) 55%, var(--verde-500) 140%);
+}
+
+.pie__rejilla {
+  display: grid;
+  gap: 36px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px)  { .pie__rejilla { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .pie__rejilla { grid-template-columns: 1.3fr 1fr 1fr 1.1fr; gap: 48px; } }
+
+.pie__logo  { height: 30px; width: auto; }
+.pie__lema  { max-width: 300px; margin-top: 16px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.72); }
+
+/* La columna de marca apila todo hacia abajo y alineado a la izquierda */
+.pie__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ─── Cabecera de marca: tipografía + línea fina + Instagram, en una fila ─── */
+.pie__cabecera { display: flex; align-items: center; gap: 14px; }
+.pie__separador { width: 1px; height: 26px; background: rgba(255, 255, 255, 0.24); }
+.pie__instagram { display: block; line-height: 0; transition: transform 0.2s ease; }
+.pie__instagram:hover { transform: translateY(-2px) scale(1.06); }
+.pie__instagram img { width: 34px; height: 34px; border-radius: 10px; }
+
+/* ─── Crédito de Programix: bloque propio, separado por una línea fina ─── */
+.pie__programix {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+.pie__proyecto {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+/* Pastilla oscura translúcida: el logo de Programix lleva "NaveJL" en blanco,
+   así que NO puede ir sobre un fondo claro */
+.pie__pastilla {
+  display: block;
+  padding: 6px 16px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.pie__programix:hover .pie__pastilla { background: rgba(0, 0, 0, 0.40); border-color: rgba(246, 211, 107, 0.45); }
+.pie__pastilla img { display: block; height: 44px; width: auto; }
+
+.pie__titulo {
+  margin-bottom: 16px;
+  font-family: var(--fuente-texto);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--oro-500);
+}
+.pie__lista { display: flex; flex-direction: column; gap: 10px; }
+.pie__lista a {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.pie__lista a:hover { color: var(--oro-300); text-decoration: underline; }
+
+.pie__tiendas { display: flex; flex-direction: column; gap: 12px; }
+.pie__tiendas .pie__tienda { width: 100%; padding: 12px 18px; }
+
+.pie__base {
+  margin-top: 44px;
+  padding-top: 22px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
